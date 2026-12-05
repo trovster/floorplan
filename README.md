@@ -82,8 +82,20 @@ This site has no such connection: switches only change the page.
 
 ## Running it locally
 
+With Flock running, open [floorplan.trovster.test](https://floorplan.trovster.test).
+Flock serves this static site directly, so no start command is needed.
+
+To set up the same Flock site on another machine, run these commands from the
+project folder:
+
+```sh
+flock link floorplan-trovster
+flock domain add floorplan.trovster.test
+flock secure
+```
+
 The page loads three.js as ES modules from `./vendor`, so it needs to be served
-over HTTP rather than opened as a file:
+over HTTP rather than opened as a file. Without Flock, run:
 
 ```sh
 npm start        # python3 -m http.server 8000, then open http://localhost:8000
