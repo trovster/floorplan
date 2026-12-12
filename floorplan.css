@@ -112,3 +112,16 @@ svg { display:block; }
   .clock b { font-size:22px; } .room span { display:none; } .chip .t { display:none; }
   .seg button { padding:7px 10px; } #floorname { min-width:64px; }
 }
+#drawer, #figure { outline:none; }
+
+/* Home-screen web app: a loading screen until the plan draws, and the controls kept off the home indicator. */
+.loader, .top-edge { display:none; }
+@media (display-mode: standalone) {
+  .loader { position:fixed; inset:0; z-index:200; display:grid; place-items:center; background:var(--bg); transition:opacity .4s, visibility .4s; }
+  .loader-mark { color:var(--hi); font-size:20px; letter-spacing:.12em; text-transform:uppercase; animation:loader-pulse 1.2s ease-in-out infinite alternate; }
+  [data-loaded] .loader { opacity:0; visibility:hidden; }
+  #bar { bottom:max(16px, env(safe-area-inset-bottom)); }
+  /* iOS 26 blurs the top of a home-screen app unless an opaque fixed element spans the top edge: this one is invisible (background-clip: text). */
+  .top-edge { display:block; position:fixed; inset:0 0 auto; height:12px; background:var(--bg); -webkit-background-clip:text; background-clip:text; pointer-events:none; z-index:2147483647; }
+}
+@keyframes loader-pulse { to { opacity:.4; } }

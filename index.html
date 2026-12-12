@@ -11,6 +11,9 @@
 
     <link rel="canonical" href="https://floorplan.trovster.com/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="site.webmanifest" />
 
     <title>Floorplan — Interactive 3D Home Floorplan</title>
 
@@ -38,6 +41,8 @@
     </script>
   </head>
   <body>
+    <div class="top-edge" aria-hidden="true"></div>
+    <div class="loader" aria-hidden="true"><span class="loader-mark">Floorplan</span></div>
     <div class="ui" id="load">Loading…</div>
     <div id="overlay"></div>
 
@@ -71,7 +76,7 @@
       </div>
     </nav>
 
-    <aside class="ui" id="drawer" aria-label="Devices and settings" inert>
+    <aside class="ui" id="drawer" aria-label="Devices and settings" tabindex="-1" inert>
       <div class="dh">
         <b><i></i>Home</b
         ><button class="round" id="close" aria-label="Close"></button>
@@ -102,10 +107,10 @@
 
     <div class="ui" id="hint"></div>
 
-    <dialog id="figure">
+    <dialog id="figure" tabindex="-1">
       <button class="round fnav" data-step="-1" aria-label="Previous object"></button>
       <div class="card">
-        <div class="fh"><b></b><button class="round" id="figure-close" aria-label="Close" autofocus></button></div>
+        <div class="fh"><b></b><button class="round" id="figure-close" aria-label="Close"></button></div>
         <iframe></iframe>
         <div class="ff"><a href="https://april-zhu.com/colorfigures" target="_blank" rel="noopener">Made with Colorfigures ↗</a></div>
       </div>

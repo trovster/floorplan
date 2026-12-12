@@ -956,7 +956,8 @@
     const dr = $('#drawer');
     dr.classList.toggle('open', open); dr.inert = !open;
     $('#menu').setAttribute('aria-expanded', open);
-    if (open) $('#close').focus(); else if (dr.contains(document.activeElement)) $('#menu').focus();
+    if (open) dr.focus(); // the drawer, not its close button
+    else if (dr.contains(document.activeElement)) $('#menu').focus();
   }
   // a device's Colorfigures page (a self-contained file in figures/), in a dialog, coloured with the glow colour
   const fig = $('#figure'), FIGS = DEVICES.filter(d => d.figure);
@@ -966,7 +967,7 @@
     fig.querySelector('b').textContent = '';
     fig.querySelector('iframe').title = d.name;
     fig.querySelector('iframe').src = `${d.figure}?accent=${accent.getHexString()}`;
-    setDrawer(false); if (!fig.open) fig.showModal();
+    setDrawer(false); if (!fig.open) { fig.showModal(); fig.focus(); }
   }
 
   // ── header clock ──
@@ -1119,4 +1120,6 @@
   requestAnimationFrame(frame);
   Object.assign(api, { DEVICES, DEV, states, floors, applyState, setNote, autoCheck, resync, setView, goFloor, setMode, setAccent, toggle, allLights, camera, controls });
   document.dispatchEvent(new Event('floorplan:ready'));
+  document.documentElement.dataset.loaded = 'true'; // lifts the web-app loading screen
+  if ('serviceWorker' in navigator && location.hostname === 'floorplan.trovster.com') navigator.serviceWorker.register('sw.js');
 })();

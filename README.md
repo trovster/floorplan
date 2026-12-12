@@ -41,6 +41,8 @@ what is switched on glows.
 | `floorplan.css` | Theme tokens for light and dark, controls, drawer and labels |
 | `vendor/three/` | The parts of [three.js](https://threejs.org) r160 the page uses (MIT licence, included) |
 | `figures/` | The [Colorfigures](https://april-zhu.com/colorfigures) figures: one self-contained HTML file per object |
+| `site.webmanifest`, `sw.js` | Home-screen web app: the manifest, and a service worker for offline use (registered on floorplan.trovster.com only) |
+| `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons, rendered from `favicon.svg` with `rsvg-convert -b '#101113'` |
 | `CNAME` | The custom domain for GitHub Pages |
 
 ### How the house is described
